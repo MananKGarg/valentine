@@ -9,6 +9,7 @@
         :root {
             --primary-pink: #ff4b6e;
             --soft-pink: #fff0f3;
+            --flower-gold: #ffd700;
         }
 
         body {
@@ -24,50 +25,36 @@
             text-align: center;
         }
 
-        /* Decorative Floating Flowers */
-        .bg-flower {
+        /* Background Decorations */
+        .bg-deco {
             position: fixed;
-            font-size: 1.5rem;
+            font-size: 2rem;
             z-index: 0;
-            opacity: 0.6;
+            opacity: 0.5;
             user-select: none;
-            animation: drift 10s infinite alternate ease-in-out;
-        }
-
-        @keyframes drift {
-            from { transform: rotate(0deg) translateY(0); }
-            to { transform: rotate(20deg) translateY(-20px); }
         }
 
         .container {
-            background: white;
+            background: rgba(255, 255, 255, 0.9);
             padding: 3rem;
             border-radius: 30px;
-            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2);
-            border: 3px solid var(--primary-pink);
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.15);
+            border: 4px double var(--primary-pink);
             z-index: 10;
-            max-width: 420px;
+            max-width: 400px;
             position: relative;
-            /* Subtle breathing animation */
-            animation: breathe 4s infinite ease-in-out;
-        }
-
-        @keyframes breathe {
-            0%, 100% { transform: scale(1); box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2); }
-            50% { transform: scale(1.02); box-shadow: 0 20px 45px rgba(255, 75, 110, 0.3); }
         }
 
         h1 {
             font-family: 'Dancing Script', cursive;
             color: var(--primary-pink);
-            font-size: 3rem;
+            font-size: 2.8rem;
             margin-bottom: 10px;
         }
 
         p {
-            color: #7d5a60;
-            font-size: 1.2rem;
-            font-weight: 500;
+            color: #555;
+            font-size: 1.1rem;
         }
 
         .buttons {
@@ -76,7 +63,7 @@
             align-items: center;
             gap: 20px;
             margin-top: 40px;
-            min-height: 120px; /* Space for the growing Yes button */
+            min-height: 100px;
         }
 
         button {
@@ -87,21 +74,32 @@
             border: none;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
 
         #yesBtn {
             background-color: var(--primary-pink);
             color: white;
+            z-index: 20;
         }
 
         #noBtn {
             background-color: #f0f0f0;
             color: #666;
             position: relative;
-            /* Smooth flight animation */
-            transition: left 0.5s cubic-bezier(0.19, 1, 0.22, 1), 
-                        top 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            transition: left 0.4s ease, top 0.4s ease, transform 0.2s;
+        }
+
+        /* Animation when the No button escapes */
+        .fly-away {
+            animation: wiggle 0.3s infinite;
+        }
+
+        @keyframes wiggle {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
         }
 
         #message {
@@ -110,12 +108,11 @@
 
         .celebration-text {
             font-family: 'Dancing Script', cursive;
-            font-size: 3.5rem;
+            font-size: 3rem;
             color: var(--primary-pink);
-            margin: 0;
         }
 
-        @keyframes floatUp {
+        @keyframes float {
             0% { transform: translateY(0) rotate(0deg); opacity: 1; }
             100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
         }
@@ -123,15 +120,15 @@
 </head>
 <body>
 
-    <div class="bg-flower" style="top: 10%; left: 10%;">🌸</div>
-    <div class="bg-flower" style="top: 20%; right: 15%;">🌹</div>
-    <div class="bg-flower" style="bottom: 15%; left: 20%;">🌷</div>
-    <div class="bg-flower" style="bottom: 10%; right: 10%;">🌺</div>
+    <div class="bg-deco" style="top: 10%; left: 5%;">🌸</div>
+    <div class="bg-deco" style="top: 20%; right: 10%;">🌹</div>
+    <div class="bg-deco" style="bottom: 15%; left: 15%;">🌷</div>
+    <div class="bg-deco" style="bottom: 10%; right: 5%;">🌺</div>
 
     <div class="container" id="mainContainer">
         <div id="questionArea">
-            <div style="font-size: 3.5rem; margin-bottom: 10px;">💝</div>
-            <h1>Dear beautiful,</h1>
+            <div style="font-size: 3rem;">💝</div>
+            <h1>Dear Beautiful, Smart and Gorgeous Neha</h1>
             <p>Will you be my Valentine?</p>
             <div class="buttons">
                 <button id="yesBtn" onclick="showCelebration()">Yes!</button>
@@ -141,38 +138,40 @@
         
         <div id="message">
             <div style="font-size: 4rem;">✨💖✨</div>
-            <h1 class="celebration-text">Yay!</h1>
-            <p style="font-size: 1.5rem; margin: 10px 0;">Manan is very happy!</p>
+            <h1 class="celebration-text">It's a Date!</h1>
+            <p>Manan is the happiest guy alive!.</p>
             <p><strong>See you on February 14th! 🌹</strong></p>
         </div>
     </div>
 
     <script>
-        let attempts = 0;
-        const noTexts = ["No", "Are you sure?", "Think again!", "Pleease?", "You're mean! 😂", "Wrong way!", "Nice try!"];
+        let noClickCount = 0;
+        const noQuotes = ["No", "Are you sure?", "Really?", "Think again!", "Give it a chance!", "Pleeeaassee!!", "You're clicking too slow!", "Wrong button!"];
 
         function moveButton() {
             const btn = document.getElementById('noBtn');
             const yesBtn = document.getElementById('yesBtn');
             
-            // Calculate random jump position within the window
-            const padding = 50;
-            const x = Math.random() * (window.innerWidth - btn.offsetWidth - padding);
-            const y = Math.random() * (window.innerHeight - btn.offsetHeight - padding);
+            // Add the "wiggle" animation while it moves
+            btn.classList.add('fly-away');
+
+            // Calculate new position
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
             
             btn.style.position = 'fixed';
             btn.style.left = x + 'px';
             btn.style.top = y + 'px';
 
-            // Change button text
-            attempts++;
-            if (attempts < noTexts.length) {
-                btn.innerText = noTexts[attempts];
+            // Change the text to be funny
+            noClickCount++;
+            if (noClickCount < noQuotes.length) {
+                btn.innerText = noQuotes[noClickCount];
             }
 
-            // Make the Yes button grow bigger as she "fails" to click No
-            const newScale = 1 + (attempts * 0.2);
-            yesBtn.style.transform = `scale(${newScale})`;
+            // Make the Yes button bigger every time they try to click No!
+            const currentSize = 1 + (noClickCount * 0.1);
+            yesBtn.style.transform = `scale(${currentSize})`;
         }
 
         function showCelebration() {
@@ -180,28 +179,28 @@
             document.getElementById('message').style.display = 'block';
             document.body.style.backgroundColor = '#ffebef';
             
-            // Explosion of hearts/flowers
-            for (let i = 0; i < 70; i++) {
-                setTimeout(createEmoji, i * 40);
+            // Launch the floating icons
+            for (let i = 0; i < 100; i++) {
+                setTimeout(createFloatingIcon, i * 50);
             }
         }
 
-        function createEmoji() {
-            const emojis = ['❤️', '🌸', '🌹', '💖', '✨', '🌷', '💘'];
-            const emoji = document.createElement('div');
-            emoji.style.position = 'fixed';
-            emoji.style.left = Math.random() * 100 + 'vw';
-            emoji.style.top = '100vh';
-            emoji.style.fontSize = (Math.random() * 25 + 15) + 'px';
-            emoji.style.zIndex = '100';
-            emoji.style.pointerEvents = 'none';
-            emoji.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+        function createFloatingIcon() {
+            const icons = ['❤️', '🌸', '🌹', '💖', '✨', '🌷'];
+            const icon = document.createElement('div');
+            icon.style.position = 'fixed';
+            icon.style.left = Math.random() * 100 + 'vw';
+            icon.style.top = '100vh';
+            icon.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            icon.style.zIndex = '100';
+            icon.style.pointerEvents = 'none';
+            icon.innerHTML = icons[Math.floor(Math.random() * icons.length)];
             
             const duration = Math.random() * 3 + 2;
-            emoji.style.animation = `floatUp ${duration}s ease-in forwards`;
+            icon.style.animation = `float ${duration}s ease-in forwards`;
             
-            document.body.appendChild(emoji);
-            setTimeout(() => { emoji.remove(); }, duration * 1000);
+            document.body.appendChild(icon);
+            setTimeout(() => { icon.remove(); }, duration * 1000);
         }
     </script>
 </body>
